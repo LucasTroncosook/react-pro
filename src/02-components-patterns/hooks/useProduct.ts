@@ -1,11 +1,32 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Product, OnChangeArgs } from "../interfaces/products.interfaces";
 
-export function useProduct() {
-  const [count, setCount] = useState(0);
+interface useProductArgs {
+  product: Product;
+  onChange?: (args: OnChangeArgs) => void;
+  value?: number;
+}
+
+export function useProduct({ product, onChange, value = 0 }: useProductArgs) {
+  const [count, setCount] = useState(value);
+
+  const isControlled = useRef(!!onChange);
 
   const increaseBy = (value: number) => {
-    setCount(prev => Math.max(prev + value, 0))
+    if (isControlled.current) {
+      return onChange!({ count: value, product })
+    }
+
+    const newValue = Math.max(count + value, 0);
+
+    setCount(newValue);
+
+    onChange && onChange({ count: newValue, product });
   };
+
+  useEffect(() => {
+    setCount(value)
+  }, [value])
 
   return {
     count,

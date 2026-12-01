@@ -9,8 +9,8 @@ import { ProductContextProps, ProductCardProps } from "../interfaces/products.in
 export const ProductContext = createContext({} as ProductContextProps);
 const { Provider } = ProductContext;
 
-export const ProductCard = ({ product, children, className, style }: ProductCardProps) => {
-  const { count, increaseBy } = useProduct();
+export const ProductCard = ({ product, children, className, style, onChange, value }: ProductCardProps) => {
+  const { count, increaseBy } = useProduct({ onChange, product, value });
 
   return (
     <Provider value={{

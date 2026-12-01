@@ -8,6 +8,8 @@ export interface ProductCardProps {
   children?: ReactElement | ReactElement[];
   className?: string;
   style?: React.CSSProperties;
+  onChange?: (args: OnChangeArgs) => void;
+  value?: number;
 }
 
 export interface Product {
@@ -27,4 +29,13 @@ export interface ProductCardHOCProps {
   Title: (Props: ProductTitleProps) => ReactElement;
   Image: (Props: ProductImageProps) => ReactElement;
   Buttons: (Props: ProductButtonsProps) => ReactElement;
+}
+
+export interface ProductInCart extends Product {
+  count: number;
+}
+
+export interface OnChangeArgs {
+  product: Product;
+  count: number;
 }

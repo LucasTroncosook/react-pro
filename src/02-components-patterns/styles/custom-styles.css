@@ -16,3 +16,9 @@
     color: rgb(255,255,255);
     border-color: rgb(255,255,255);
 }
+
+.shopping-cart {
+    position: fixed;
+    top: 0;
+    right: 10px;
+}
