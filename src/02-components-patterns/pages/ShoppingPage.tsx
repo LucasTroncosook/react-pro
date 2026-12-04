@@ -1,53 +1,42 @@
 import { ProductButtons, ProductCard, ProductImage, ProductTitle } from "../componets";
-import { useShoppingCart } from "../hooks/useShoppingCart";
 
 import { products } from "../data/products";
+
+const product = products[0];
 
 import '../styles/custom-styles.css';
 
 export const ShoppingPage = () => {
-  const { shoppingCart, onProductCoutnChange } = useShoppingCart();
 
   return (
     <div>
       <h1>Shopping Store</h1>
       <hr />
-      <div style={{
-        display: "flex",
-        flexDirection: "row",
-        flexWrap: "wrap"
-      }}>
+        <ProductCard
+          key={product.id}
+          product={product}
+          className="bg-dark"
+          initialValues={{
+            count: 4,
+            maxCount: 10,
+          }}
+        >
+          {
+            ({ reset, increaseBy, isMaxCountReached, count }) => (
+              <>
+                <ProductTitle className="text-white"/>
+                <ProductImage className="custom-image"/>
+                <ProductButtons className="custom-buttons" />
 
-        {products.map(product => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            className="bg-dark"
-            onChange={onProductCoutnChange}
-            value={shoppingCart[product.id]?.count || 0}
-          >
-            <ProductTitle className="text-white"/>
-            <ProductImage className="custom-image"/>
-            <ProductButtons className="custom-buttons"/>
-          </ProductCard>
-        ))}
+                <button onClick={reset}>Reset</button>
+                <button onClick={() => increaseBy(+2)}>+2</button>
 
-      </div>
-      <div className="shopping-cart">
-        {Object.entries(shoppingCart).map(([key, productInCart]) => (
-            <ProductCard
-              key={key}
-              product={productInCart}
-              className="bg-dark"
-              style={{ width: "100px" }}
-              value={productInCart.count}
-              onChange={onProductCoutnChange}
-            >
-              <ProductImage className="custom-image" />
-              <ProductButtons className="custom-buttons" />
-            </ProductCard>
-          ))}
-      </div>
+                {isMaxCountReached && <button onClick={() => increaseBy(-2)}> -2 </button>}
+                <span>{count}</span>
+              </>
+            )
+          }
+        </ProductCard>
     </div>
   )
 }

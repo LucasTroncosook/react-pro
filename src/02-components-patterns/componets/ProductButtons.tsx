@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useCallback, useContext } from "react";
 
 import { ProductContext } from "./ProductCard";
 
@@ -10,7 +10,9 @@ export interface ProductButtonsProps {
 }
 
 export const ProductButtons = ({ className, style }: ProductButtonsProps) => {
-  const { count, increaseBy } = useContext(ProductContext);
+  const { count, increaseBy, maxCount } = useContext(ProductContext);
+
+  const isMaxReached = useCallback(() => !!maxCount && count === maxCount, [count, maxCount]);
 
   return (
     <div style={style} className={`${styles.buttonsContainer} ${className}`}>
@@ -19,7 +21,7 @@ export const ProductButtons = ({ className, style }: ProductButtonsProps) => {
 
       <div className={styles.countLabel}>{ count }</div>
 
-      <button className={styles.buttonAdd} onClick={() => increaseBy(+1)}>+</button>
+      <button className={`${styles.buttonAdd} ${isMaxReached() && styles.disabled}`} onClick={() => increaseBy(+1)}>+</button>
 
     </div>
   )

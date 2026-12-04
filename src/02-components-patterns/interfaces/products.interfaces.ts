@@ -3,13 +3,20 @@ import { ProductTitleProps } from "../componets/ProductTitle";
 import { ProductImageProps } from "../componets/ProductImage";
 import { ProductButtonsProps } from "../componets/ProductButtons";
 
+export interface InitialValues {
+  count?: number;
+  maxCount?: number;
+}
+
 export interface ProductCardProps {
   product: Product;
-  children?: ReactElement | ReactElement[];
+  // children?: ReactElement | ReactElement[];
+  children: (args: ProductCartHandlers) => ReactElement;
   className?: string;
   style?: React.CSSProperties;
   onChange?: (args: OnChangeArgs) => void;
   value?: number;
+  initialValues?: InitialValues;
 }
 
 export interface Product {
@@ -22,6 +29,7 @@ export interface ProductContextProps {
   count: number;
   increaseBy: (value: number) => void;
   product: Product;
+  maxCount?: number;
 }
 
 export interface ProductCardHOCProps {
@@ -38,4 +46,14 @@ export interface ProductInCart extends Product {
 export interface OnChangeArgs {
   product: Product;
   count: number;
+}
+
+export interface ProductCartHandlers {
+  count: number;
+  isMaxCountReached: boolean;
+  maxCount?: number;
+  product: Product;
+
+  increaseBy: (value: number) => void;
+  reset: () => void;
 }
