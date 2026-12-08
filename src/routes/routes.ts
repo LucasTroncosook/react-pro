@@ -1,5 +1,5 @@
 import { type ReactElement } from "react";
-import { ShoppingPage } from "../02-components-patterns/pages";
+import { FormikAbstrac } from "../03-forms/pages";
 
 type JSXComponent = () => ReactElement;
 
@@ -14,7 +14,7 @@ export const routes: Route[] = [
   {
     path: "/",
     to: "/",
-    Component: ShoppingPage,
-    name: "Shopping Store",
+    Component: FormikAbstrac,
+    name: "Formik Abstrac",
   }
 ];
