@@ -1,5 +1,5 @@
 import { type ReactElement } from "react";
-import { FormikAbstrac } from "../03-forms/pages";
+import { DynamicFormPage } from "../03-forms/pages";
 
 type JSXComponent = () => ReactElement;
 
@@ -14,7 +14,7 @@ export const routes: Route[] = [
   {
     path: "/",
     to: "/",
-    Component: FormikAbstrac,
-    name: "Formik Abstrac",
+    Component: DynamicFormPage,
+    name: "Dynamic Form",
   }
 ];
